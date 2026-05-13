@@ -1,0 +1,44 @@
+{
+    "version": "0.1.0",
+    "description": "Caddy Skillsmith framework: meta-framework for building Claude Code skills (12 slash commands)",
+    "homepage": "https://github.com/meetcaddy/skillsmith",
+    "license": "Proprietary",
+    "depends": [
+        "git"
+    ],
+    "installer": {
+        "script": [
+            "$repo = \"$dir\\repo\"",
+            "$share = \"$dir\\share\\caddy-skillsmith\"",
+            "if (Test-Path $repo) { Remove-Item -Recurse -Force $repo }",
+            "git clone --quiet https://github.com/meetcaddy/skillsmith.git $repo",
+            "if ($LASTEXITCODE -ne 0) { throw 'git clone failed. Ensure you are added as a collaborator to meetcaddy/skillsmith and your git CLI is authenticated (run: gh auth login).' }",
+            "Push-Location $repo",
+            "git checkout --quiet 0371e973140c6a1ac900b9f0a63109bbde99b6f1",
+            "if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'git checkout v0.1.0 SHA failed.' }",
+            "Pop-Location",
+            "New-Item -ItemType Directory -Path $share -Force | Out-Null",
+            "Get-ChildItem $repo -Force | Where-Object { $_.Name -ne '.git' } | Move-Item -Destination $share -Force",
+            "Remove-Item -Recurse -Force $repo"
+        ]
+    },
+    "notes": [
+        "Skillsmith framework files installed to: $(scoop prefix caddy-skillsmith)\\share\\caddy-skillsmith\\",
+        "",
+        "To activate in %USERPROFILE%\\.claude\\, run the caddy-link helper:",
+        "  caddy-link",
+        "",
+        "Commands installed (type /skillsmith: in Claude Code for the full menu):",
+        "  /skillsmith:skillsmith            entry-point (build a skill)",
+        "  /skillsmith:tasks:audit           audit an existing skill",
+        "  /skillsmith:tasks:distill         distill a skill from examples",
+        "  /skillsmith:tasks:scaffold        scaffold a new skill",
+        "  /skillsmith:tasks:discover        discover skill candidates",
+        "  /skillsmith:rules:*               6 rule sets",
+        "  /skillsmith:templates:skill-spec  skill spec template",
+        "",
+        "PREREQUISITE: requires GitHub collaborator access to meetcaddy/skillsmith",
+        "(provisioned during Caddy onboarding) AND an authenticated git CLI",
+        "(`gh auth login` recommended)."
+    ]
+}

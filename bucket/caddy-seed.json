@@ -1,0 +1,43 @@
+{
+    "version": "0.1.0",
+    "description": "Caddy SEED framework: pre-PAUL ideation capture + graduate routing (6 slash commands)",
+    "homepage": "https://github.com/meetcaddy/seed",
+    "license": "Proprietary",
+    "depends": [
+        "git"
+    ],
+    "installer": {
+        "script": [
+            "$repo = \"$dir\\repo\"",
+            "$share = \"$dir\\share\\caddy-seed\"",
+            "if (Test-Path $repo) { Remove-Item -Recurse -Force $repo }",
+            "git clone --quiet https://github.com/meetcaddy/seed.git $repo",
+            "if ($LASTEXITCODE -ne 0) { throw 'git clone failed. Ensure you are added as a collaborator to meetcaddy/seed and your git CLI is authenticated (run: gh auth login).' }",
+            "Push-Location $repo",
+            "git checkout --quiet 47d76efaebb8922c7f7b938eac4806961cec35dc",
+            "if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'git checkout v0.1.0 SHA failed.' }",
+            "Pop-Location",
+            "New-Item -ItemType Directory -Path $share -Force | Out-Null",
+            "Get-ChildItem $repo -Force | Where-Object { $_.Name -ne '.git' } | Move-Item -Destination $share -Force",
+            "Remove-Item -Recurse -Force $repo"
+        ]
+    },
+    "notes": [
+        "SEED framework files installed to: $(scoop prefix caddy-seed)\\share\\caddy-seed\\",
+        "",
+        "To activate in %USERPROFILE%\\.claude\\, run the caddy-link helper:",
+        "  caddy-link",
+        "",
+        "Commands installed (type /seed: in Claude Code for the full menu):",
+        "  /seed:seed             entry-point (capture an idea)",
+        "  /seed:tasks:launch     start ideation session",
+        "  /seed:tasks:status     check ideation progress",
+        "  /seed:tasks:ideate     continue ideation",
+        "  /seed:tasks:graduate   promote idea to apps/ or workflows/",
+        "  /seed:tasks:add-type   register a new project type",
+        "",
+        "PREREQUISITE: requires GitHub collaborator access to meetcaddy/seed",
+        "(provisioned during Caddy onboarding) AND an authenticated git CLI",
+        "(`gh auth login` recommended)."
+    ]
+}
