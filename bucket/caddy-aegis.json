@@ -3,10 +3,8 @@
     "description": "Caddy Aegis framework: security audit framework (10 slash commands + 4 external CLI deps; semgrep WSL-only)",
     "homepage": "https://github.com/meetcaddy/aegis",
     "license": "Proprietary",
-    "architecture": {
-        "64bit": {},
-        "arm64": {}
-    },
+    "url": "https://raw.githubusercontent.com/meetcaddy/scoop-caddy/823c0b87cddbfa8c284a0bfbc2701b02e1fc0657/LICENSE",
+    "hash": "d396b040f9c9c3a81b56a3894192b0b80944c1262e3301111589c91220cd3018",
     "depends": [
         "git",
         "gitleaks",
@@ -16,6 +14,7 @@
     ],
     "installer": {
         "script": [
+            "Remove-Item -Force \"$dir\\LICENSE\" -ErrorAction SilentlyContinue",
             "$repo = \"$dir\\repo\"",
             "$share = \"$dir\\share\\caddy-aegis\"",
             "if (Test-Path $repo) { Remove-Item -Recurse -Force $repo }",
