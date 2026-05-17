@@ -3,6 +3,10 @@
     "description": "Caddy Aegis framework: security audit framework (10 slash commands + 4 external CLI deps; semgrep WSL-only)",
     "homepage": "https://github.com/meetcaddy/aegis",
     "license": "Proprietary",
+    "architecture": {
+        "64bit": {},
+        "arm64": {}
+    },
     "depends": [
         "git",
         "gitleaks",

@@ -3,6 +3,10 @@
     "description": "Caddy Skillsmith framework: meta-framework for building Claude Code skills (12 slash commands)",
     "homepage": "https://github.com/meetcaddy/skillsmith",
     "license": "Proprietary",
+    "architecture": {
+        "64bit": {},
+        "arm64": {}
+    },
     "depends": [
         "git"
     ],

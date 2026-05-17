@@ -3,6 +3,10 @@
     "description": "Caddy SEED framework: pre-PAUL ideation capture + graduate routing (6 slash commands)",
     "homepage": "https://github.com/meetcaddy/seed",
     "license": "Proprietary",
+    "architecture": {
+        "64bit": {},
+        "arm64": {}
+    },
     "depends": [
         "git"
     ],

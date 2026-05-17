@@ -3,6 +3,10 @@
     "description": "Caddy PAUL framework: PLAN/AUDIT/APPLY/UNIFY phase orchestration loop (6 slash commands)",
     "homepage": "https://github.com/meetcaddy/paul",
     "license": "Proprietary",
+    "architecture": {
+        "64bit": {},
+        "arm64": {}
+    },
     "depends": [
         "git"
     ],
