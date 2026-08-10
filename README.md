@@ -16,10 +16,10 @@ moment arrives. **Do not use the bucket yet for production installs.**
 
 | Manifest | Framework | Source | Customer surface |
 |---|---|---|---|
-| `caddy-base` | BASE | `@chrisai/base@3.1.5` (npm, MIT) | 15 slash commands + 1 suite anchor skill + base-mcp source |
-| `caddy-carl` | CARL | `carl-core@2.0.2` (npm, MIT) | MCP-only: 30 `mcp__carl-mcp__*` tools (8 v2 starter set) |
-| `caddy-paul` | PAUL | `github.com/meetcaddy/paul@v0.1.0` (private) | 6 slash commands (PLAN/AUDIT/APPLY/UNIFY phase orchestration) |
-| `caddy-seed` | SEED | `github.com/meetcaddy/seed@v0.1.0` (private) | 6 slash commands (pre-PAUL ideation) |
+| `caddy-base` | BASE | `@chrisai/base@3.1.5` (npm, MIT) + Caddy 3.1.5.2 patch | 15 slash commands + 1 suite anchor skill + base-mcp source |
+| `caddy-carl` | CARL | `github.com/meetcaddy/carl@2.1.0` (MIT) | MCP-only: 31 `mcp__carl-mcp__*` tools (8 v2 starter set) |
+| `caddy-paul` | PAUL | `github.com/meetcaddy/paul@v0.2.0` (private) | 28 slash commands + 12 specialist subagents |
+| `caddy-seed` | SEED | `github.com/meetcaddy/seed@v0.1.1` (private) | 6 slash commands (pre-PAUL ideation) |
 | `caddy-skillsmith` | Skillsmith | `github.com/meetcaddy/skillsmith@v0.1.0` (private) | 12 slash commands (skill authoring meta-framework) |
 | `caddy-aegis` | Aegis | `github.com/meetcaddy/aegis@v0.1.0` (private) | 10 slash commands (security audit) + 4 native CLI deps |
 | `caddy-frameworks` | Meta-manifest | this repo | `depends` chain + bundles `caddy-link.ps1` helper |

@@ -1,5 +1,5 @@
 {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Caddy Aegis framework: security audit framework (10 slash commands + 4 external CLI deps; semgrep WSL-only)",
     "homepage": "https://github.com/meetcaddy/aegis",
     "license": "Proprietary",
@@ -14,15 +14,18 @@
     ],
     "installer": {
         "script": [
+            "$ErrorActionPreference = 'Stop'",
             "Remove-Item -Force \"$dir\\LICENSE\" -ErrorAction SilentlyContinue",
             "$repo = \"$dir\\repo\"",
             "$share = \"$dir\\share\\caddy-aegis\"",
             "if (Test-Path $repo) { Remove-Item -Recurse -Force $repo }",
-            "git clone --quiet https://github.com/meetcaddy/aegis.git $repo",
+            "git clone --quiet --depth 1 --no-checkout https://github.com/meetcaddy/aegis.git $repo",
             "if ($LASTEXITCODE -ne 0) { throw 'git clone failed. Ensure you are added as a collaborator to meetcaddy/aegis and your git CLI is authenticated (run: gh auth login).' }",
             "Push-Location $repo",
-            "git checkout --quiet b9fcd0603bd10794c179d21c66d5a568cb441c2c",
-            "if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'git checkout v0.1.0 SHA failed.' }",
+            "git fetch --quiet --depth 1 origin f2f1b4911d5b69e75a2f4f50b3e174dc27f2a856",
+            "if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'git fetch of the pinned commit failed.' }",
+            "git checkout --quiet f2f1b4911d5b69e75a2f4f50b3e174dc27f2a856",
+            "if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'git checkout v0.2.0 SHA failed.' }",
             "Pop-Location",
             "New-Item -ItemType Directory -Path $share -Force | Out-Null",
             "Get-ChildItem $repo -Force | Where-Object { $_.Name -ne '.git' } | Move-Item -Destination $share -Force",

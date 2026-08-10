@@ -10,13 +10,16 @@
     ],
     "installer": {
         "script": [
+            "$ErrorActionPreference = 'Stop'",
             "Remove-Item -Force \"$dir\\LICENSE\" -ErrorAction SilentlyContinue",
             "$repo = \"$dir\\repo\"",
             "$share = \"$dir\\share\\caddy-skillsmith\"",
             "if (Test-Path $repo) { Remove-Item -Recurse -Force $repo }",
-            "git clone --quiet https://github.com/meetcaddy/skillsmith.git $repo",
+            "git clone --quiet --depth 1 --no-checkout https://github.com/meetcaddy/skillsmith.git $repo",
             "if ($LASTEXITCODE -ne 0) { throw 'git clone failed. Ensure you are added as a collaborator to meetcaddy/skillsmith and your git CLI is authenticated (run: gh auth login).' }",
             "Push-Location $repo",
+            "git fetch --quiet --depth 1 origin 0371e973140c6a1ac900b9f0a63109bbde99b6f1",
+            "if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'git fetch of the pinned commit failed.' }",
             "git checkout --quiet 0371e973140c6a1ac900b9f0a63109bbde99b6f1",
             "if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'git checkout v0.1.0 SHA failed.' }",
             "Pop-Location",

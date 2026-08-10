@@ -14,8 +14,7 @@
   aren't already junctions.
 
 .NOTES
-  Pre-release: requires Plan 7.5-03b Windows verification before
-  v0.1.0 of the meetcaddy/scoop-caddy bucket ships.
+  Ships with the caddy-frameworks meta-manifest.
 #>
 
 $ErrorActionPreference = 'Stop'
@@ -95,11 +94,41 @@ if ($carlPkg) {
     Write-Host "    Run /caddy:carl-setup inside Claude Code from each workspace to wire CARL."
 }
 
-# PAUL: 6 commands + framework
+# PAUL: 28 commands + framework + 12 specialist subagents
 $paulPkg = Get-ScoopPrefix 'caddy-paul'
 if ($paulPkg) {
     Link-One 'PAUL commands'  (Join-Path $commandsDir 'paul')           (Join-Path $paulPkg 'share\caddy-paul\commands\paul')
     Link-One 'PAUL framework' (Join-Path $claudeDir   'paul-framework') (Join-Path $paulPkg 'share\caddy-paul\framework')
+
+    # PAUL specialist subagents (v0.2.0+): per-FILE links, because
+    # %USERPROFILE%\.claude\agents\ is a shared directory that may hold the
+    # user's own agents — never junction or replace the directory itself.
+    # Junctions are directory-only on Windows, so files get hard links
+    # (no admin needed, same volume) with a plain copy as the fallback.
+    $paulAgents = Join-Path $paulPkg 'share\caddy-paul\agents'
+    if (Test-Path -LiteralPath $paulAgents) {
+        $agentsDir = Join-Path $claudeDir 'agents'
+        New-Item -ItemType Directory -Path $agentsDir -Force | Out-Null
+        Get-ChildItem -LiteralPath $paulAgents -Filter 'paul-*.md' | ForEach-Object {
+            $dest = Join-Path $agentsDir $_.Name
+            if (Test-Path -LiteralPath $dest) {
+                $srcHash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
+                $dstHash = (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash
+                if ($srcHash -ne $dstHash) {
+                    Write-Host "  ! PAUL agent $($_.Name): $dest differs from the package copy (customized?) - leaving it alone. Move it aside and re-run caddy-link to adopt the package version."
+                    return
+                }
+                Remove-Item -LiteralPath $dest -Force
+            }
+            try {
+                New-Item -ItemType HardLink -Path $dest -Value $_.FullName -Force | Out-Null
+                Write-Host "  + PAUL agent $($_.Name) (hardlink)"
+            } catch {
+                Copy-Item -LiteralPath $_.FullName -Destination $dest -Force
+                Write-Host "  + PAUL agent $($_.Name) (copy; re-run caddy-link after upgrades)"
+            }
+        }
+    }
 }
 
 # SEED: 6 commands
